@@ -63,16 +63,20 @@ if (search !== "" && searchText.indexOf(search) === -1) {
         specsText = specsText + p.details.specs[key] + " | ";
       }
 
-      html = html + "<div class='card'>";
-      html = html + "<div class='img'>" + p.emoji + "</div>";
-      html = html + "<div class='card-body'>";
-      html = html + "<span class='badge'>" + category.title + " - " + p.details.brand + "</span>";
-      html = html + "<h3>" + p.name + "</h3>";
-      html = html + "<p>Color: " + p.details.color + "<br>Specs: " + specsText + "<br>Stock: " + p.stock + " left</p>";
-      html = html + "<div class='price'>Rs " + p.price + " <s>Rs " + p.old + "</s></div>";
-      html = html + "<button class='add' onclick='addToCart(" + p.id + ")'>Add to Cart +</button>";
-      html = html + "</div>";
-      html = html + "</div>";
+html = html + `
+  <div class='card'>
+    <div class='img'>${p.emoji}</div>
+    <div class='card-body'>
+      <span class='badge'>${category.title} - ${p.details.brand}</span>
+      <h3>${p.name}</h3>
+      <p>Color: ${p.details.color}<br>Specs: ${specsText}<br>Stock: ${p.stock} left</p>
+      <div class='price'>Rs ${p.price} <s>Rs ${p.old}</s></div>
+      <button class='add' onclick='addToCart(${p.id})'>Add to Cart +</button>
+    </div>
+  </div>
+`;
+
+
     }
   }
 
@@ -94,5 +98,4 @@ function findProduct(id) {
   }
 }
 // addtocard
-
 showProducts();
